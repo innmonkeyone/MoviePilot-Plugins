@@ -7,8 +7,11 @@
     "icon": "https://raw.githubusercontent.com/EWEDLCM/MoviePilot-Plugins/main/icons/fnmv.png",
     "author": "innmonkey",
     "level": 1,
+    "release": true,
+    "system_version": ">=3.2.3",
     "history": {
       "3.1.0": "支持V3,优化代码"
       "2.2.2": "修复由UTF-8导致的请求异常，优化待扫描路径统计，同时显示本库和全部路径数量"
     }
-  },
+  }
+}

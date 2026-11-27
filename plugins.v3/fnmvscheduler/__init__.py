@@ -32,9 +32,9 @@ from app.utils.url import UrlUtils
 
 
 
-class Fnmvscheduler(_PluginBase):
+class Fnmvscheduler2(_PluginBase):
     # 插件名称
-    plugin_name = "飞牛影视调度器"
+    plugin_name = "飞牛影视调度器2"
     # 插件描述
     plugin_desc = "根据平台整理通告，按设置的模式智能触发飞牛影视媒体库扫描。"
     # 插件图标
@@ -46,7 +46,7 @@ class Fnmvscheduler(_PluginBase):
     # 作者主页
     author_url = "https://github.com/innmonkeyone/MoviePilot-Plugins"
     # 插件配置项ID前缀
-    plugin_config_prefix = "fnmvscheduler_"
+    plugin_config_prefix = "fnmvscheduler2_"
     # 加载顺序
     plugin_order = 1
     # 可使用的用户级别
@@ -88,7 +88,7 @@ class Fnmvscheduler(_PluginBase):
 
         # 初始化签名管理器和Token管理器
         self._signature_manager = SignatureManager()
-        self._token_manager = Fnmvscheduler.TokenManager()
+        self._token_manager = Fnmvscheduler2.TokenManager()
 
         if self._enabled and self._run_once:
             logger.info("【飞牛影视调度器】检测到 '媒体库获取测试' 选项已勾选...")
@@ -146,7 +146,7 @@ class Fnmvscheduler(_PluginBase):
         try:
             logger.info("【飞牛影视调度器】执行Cron定时清除日志任务...")
             # 清空主日志文件
-            main_log_file_path = log_settings.LOG_PATH / "plugins" / "fnmvscheduler.log"
+            main_log_file_path = log_settings.LOG_PATH / "plugins" / "fnmvscheduler2.log"
             if main_log_file_path.exists():
                 with open(main_log_file_path, 'w', encoding='utf-8') as f:
                     f.truncate(0)
@@ -158,7 +158,7 @@ class Fnmvscheduler(_PluginBase):
             log_dir = log_settings.LOG_PATH / "plugins"
             if log_dir.exists() and log_dir.is_dir():
                 for file in os.listdir(log_dir):
-                    if file.startswith("fnmvscheduler.log.") and file.endswith(tuple(str(i) for i in range(10))): # 匹配 .N 结尾的备份文件
+                    if file.startswith("fnmvscheduler2.log.") and file.endswith(tuple(str(i) for i in range(10))): # 匹配 .N 结尾的备份文件
                         backup_file_path = log_dir / file
                         os.remove(backup_file_path)
                         logger.info(f"【飞牛影视调度器】已删除备份日志文件: '{backup_file_path}'")
@@ -173,7 +173,7 @@ class Fnmvscheduler(_PluginBase):
         """
         try:
             # 清空主日志文件
-            main_log_file_path = log_settings.LOG_PATH / "plugins" / "fnmvscheduler.log"
+            main_log_file_path = log_settings.LOG_PATH / "plugins" / "fnmvscheduler2.log"
             if main_log_file_path.exists():
                 with open(main_log_file_path, 'w', encoding='utf-8') as f:
                     f.truncate(0)
@@ -209,7 +209,7 @@ class Fnmvscheduler(_PluginBase):
                 if str(self._cron_schedule).strip().count(" ") == 4:
                     logger.info(f"【飞牛影视调度器】向框架注册日志清理定时服务，Cron表达式: '{self._cron_schedule}'")
                     return [{
-                        "id": "fnmvscheduler_clear_log",
+                        "id": "fnmvscheduler2_clear_log",
                         "name": "飞牛影视调度器日志清理服务",
                         "trigger": CronTrigger.from_crontab(self._cron_schedule, timezone=settings.TZ),
                         "func": self.clear_log_service,
@@ -243,7 +243,7 @@ class Fnmvscheduler(_PluginBase):
         """
         try:
             # 清空主日志文件
-            main_log_file_path = log_settings.LOG_PATH / "plugins" / "fnmvscheduler.log"
+            main_log_file_path = log_settings.LOG_PATH / "plugins" / "fnmvscheduler2.log"
             if main_log_file_path.exists():
                 with open(main_log_file_path, 'w', encoding='utf-8') as f:
                     f.truncate(0)
@@ -255,7 +255,7 @@ class Fnmvscheduler(_PluginBase):
             log_dir = log_settings.LOG_PATH / "plugins"
             if log_dir.exists() and log_dir.is_dir():
                 for file in os.listdir(log_dir):
-                    if file.startswith("fnmvscheduler.log.") and file.endswith(tuple(str(i) for i in range(10))): # 匹配 .N 结尾的备份文件
+                    if file.startswith("fnmvscheduler2.log.") and file.endswith(tuple(str(i) for i in range(10))): # 匹配 .N 结尾的备份文件
                         backup_file_path = log_dir / file
                         os.remove(backup_file_path)
                         logger.info(f"【飞牛影视调度器】已删除备份日志文件: '{backup_file_path}'")
@@ -580,7 +580,7 @@ class Fnmvscheduler(_PluginBase):
         """
         # 获取或创建媒体库扫描请求管理器
         if lib.id not in self._library_scan_requests:
-            self._library_scan_requests[lib.id] = Fnmvscheduler.LibraryScanRequest(lib.id, lib.name)
+            self._library_scan_requests[lib.id] = Fnmvscheduler2.LibraryScanRequest(lib.id, lib.name)
 
         library_request = self._library_scan_requests[lib.id]
 
